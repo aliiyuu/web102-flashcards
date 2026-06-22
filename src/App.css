@@ -1,0 +1,135 @@
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.75rem;
+  padding: 2rem 1rem;
+  text-align: center;
+}
+
+.header {
+  max-width: 520px;
+}
+
+.header h1 {
+  font-size: 2.4rem;
+  margin: 0 0 0.5rem;
+  color: #6b4ea0;
+  text-shadow: 2px 2px 0 #ffd6ec;
+}
+
+.description {
+  margin: 0 auto 0.75rem;
+  color: #7a6f8a;
+  line-height: 1.5;
+}
+
+.count {
+  display: inline-block;
+  background: #ffd6ec;
+  color: #b14d8e;
+  font-weight: 700;
+  padding: 0.35rem 1rem;
+  border-radius: 999px;
+  margin: 0;
+}
+
+/* Flip card */
+.card {
+  width: min(90vw, 460px);
+  height: 280px;
+  perspective: 1200px;
+  cursor: pointer;
+  outline: none;
+}
+
+.card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+  transform-style: preserve-3d;
+}
+
+.card.flipped .card-inner {
+  transform: rotateY(180deg);
+}
+
+.card:focus-visible .card-inner {
+  box-shadow: 0 0 0 4px #c9a7ff;
+  border-radius: 24px;
+}
+
+.card-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  border-radius: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 1.5rem;
+  box-shadow: 0 12px 30px rgba(150, 120, 200, 0.25);
+}
+
+.card-front {
+  background: linear-gradient(150deg, #fff1fb 0%, #ffe3f3 100%);
+  border: 3px solid #ffc2e6;
+}
+
+.card-back {
+  background: linear-gradient(150deg, #f0f0ff 0%, #e3e8ff 100%);
+  border: 3px solid #c2c8ff;
+  transform: rotateY(180deg);
+}
+
+.card-label {
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #b14d8e;
+}
+
+.card-back .card-label {
+  color: #5a5ec2;
+}
+
+.card-text {
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: #4a4458;
+  margin: 0;
+  line-height: 1.4;
+}
+
+.hint {
+  font-size: 0.8rem;
+  color: #a99bc0;
+}
+
+.next-btn {
+  background: #c9a7ff;
+  color: #fff;
+  border: none;
+  border-radius: 999px;
+  padding: 0.85rem 2rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(150, 120, 200, 0.35);
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.next-btn:hover {
+  background: #b98cff;
+  transform: translateY(-2px);
+}
+
+.next-btn:active {
+  transform: translateY(0);
+}
